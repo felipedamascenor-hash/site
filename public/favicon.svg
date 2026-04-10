@@ -1,0 +1,13 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" rx="6" fill="#070e0a"/>
+  <!-- Two overlapping rings -->
+  <ellipse cx="12" cy="16" rx="6.5" ry="6.5" stroke="#c4a862" stroke-width="1.5" fill="none"/>
+  <ellipse cx="20" cy="16" rx="6.5" ry="6.5" stroke="#c4a862" stroke-width="1.5" fill="none"/>
+  <!-- Key shaft -->
+  <line x1="16" y1="4" x2="16" y2="28" stroke="#c4a862" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Key bit -->
+  <rect x="13" y="4" width="6" height="5" rx="1" stroke="#c4a862" stroke-width="1.2" fill="none"/>
+  <!-- Intersection dots -->
+  <circle cx="16" cy="10" r="1" fill="#c4a862"/>
+  <circle cx="16" cy="22" r="1" fill="#c4a862"/>
+</svg>

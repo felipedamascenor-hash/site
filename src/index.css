@@ -1,0 +1,524 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #070e0a;
+  color: #f0ede6;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070e0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a3425;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c4a862;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+
+.font-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-inter {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(135deg, #c4a862 0%, #d4bc80 50%, #c4a862 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-small-caps {
+  font-variant: small-caps;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-size: 0.75em;
+}
+
+/* ============================================
+   CARD COMPONENTS
+   ============================================ */
+
+.card-dark {
+  background-color: #0d1d14;
+  border: 1px solid #1a3425;
+  border-radius: 0.75rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-dark:hover {
+  border-color: #c4a862;
+  box-shadow: 0 0 20px rgba(196, 168, 98, 0.2);
+}
+
+.card-darker {
+  background-color: #080f0b;
+  border: 1px solid #1a3425;
+  border-radius: 0.75rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-darker:hover {
+  border-color: rgba(196, 168, 98, 0.5);
+  box-shadow: 0 0 15px rgba(196, 168, 98, 0.15);
+}
+
+/* ============================================
+   BUTTON STYLES
+   ============================================ */
+
+.btn-gold {
+  background: linear-gradient(135deg, #c4a862 0%, #d4bc80 100%);
+  color: #070e0a;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 0.375rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-gold:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(196, 168, 98, 0.4);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold-outline {
+  background: transparent;
+  color: #c4a862;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.7rem 1.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid #c4a862;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-gold-outline:hover {
+  background-color: rgba(196, 168, 98, 0.1);
+  box-shadow: 0 0 15px rgba(196, 168, 98, 0.25);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #fff;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+  font-size: 0.8rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1dbb57;
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   GOLD DIVIDER
+   ============================================ */
+
+.gold-divider {
+  width: 2.5rem;
+  height: 2px;
+  background: linear-gradient(90deg, #c4a862, #d4bc80);
+  margin: 0.75rem 0;
+}
+
+.gold-divider-center {
+  width: 3rem;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c4a862, transparent);
+  margin: 0.75rem auto;
+}
+
+/* ============================================
+   SECTION LABEL
+   ============================================ */
+
+.section-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c4a862;
+}
+
+/* ============================================
+   SECTION SEPARATORS
+   ============================================ */
+
+.section-alt {
+  background-color: #0a1710;
+}
+
+/* ============================================
+   PHONE MOCKUP
+   ============================================ */
+
+.phone-frame {
+  width: 160px;
+  height: 300px;
+  border: 2px solid #c4a862;
+  border-radius: 24px;
+  background: #040a06;
+  position: relative;
+  box-shadow: 0 0 30px rgba(196, 168, 98, 0.2), inset 0 0 20px rgba(0,0,0,0.5);
+  margin: 0 auto;
+}
+
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 4px;
+  background: #1a3425;
+  border-radius: 2px;
+}
+
+.phone-frame::after {
+  content: '';
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #1a3425;
+}
+
+.phone-screen {
+  position: absolute;
+  top: 28px;
+  left: 6px;
+  right: 6px;
+  bottom: 50px;
+  background: linear-gradient(180deg, #0d1d14 0%, #070e0a 100%);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ============================================
+   PROFILE IMAGE / FALLBACK
+   ============================================ */
+
+.profile-img-wrapper {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  margin: 0 auto;
+}
+
+.profile-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  border: 2px solid #c4a862;
+  box-shadow: 0 0 30px rgba(196, 168, 98, 0.3);
+  display: block;
+}
+
+.profile-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 0.75rem;
+  background: #0d1d14;
+  border: 2px solid #c4a862;
+  box-shadow: 0 0 30px rgba(196, 168, 98, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: #c4a862;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGold {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(196, 168, 98, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(196, 168, 98, 0.5);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-gold {
+  animation: pulseGold 3s ease-in-out infinite;
+}
+
+/* ============================================
+   ACCORDION
+   ============================================ */
+
+.accordion-item {
+  border-bottom: 1px solid #1a3425;
+}
+
+.accordion-item:last-child {
+  border-bottom: none;
+}
+
+.accordion-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  padding: 1.25rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f0ede6;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.accordion-trigger:hover {
+  color: #c4a862;
+}
+
+.accordion-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #c4a862;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c4a862;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: transform 0.3s ease;
+}
+
+.accordion-icon.open {
+  transform: rotate(45deg);
+}
+
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.3s ease;
+  max-height: 0;
+  opacity: 0;
+}
+
+.accordion-content.open {
+  max-height: 200px;
+  opacity: 1;
+}
+
+.accordion-content p {
+  padding-bottom: 1.25rem;
+  color: #7a7268;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* ============================================
+   MOVIMENTO CARDS
+   ============================================ */
+
+.movimento-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: #080f0b;
+  border: 1px solid #1a3425;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  width: 100%;
+}
+
+.movimento-card:hover {
+  border-color: #c4a862;
+  background: #0d1d14;
+  box-shadow: 0 0 12px rgba(196, 168, 98, 0.15);
+}
+
+.movimento-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c4a862;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   SOLUTIONS LIST
+   ============================================ */
+
+.solution-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #1a3425;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.solution-item:last-child {
+  border-bottom: none;
+}
+
+.solution-item:hover {
+  padding-left: 1.5rem;
+  color: #c4a862;
+}
+
+.solution-arrow {
+  margin-left: auto;
+  color: #1a3425;
+  transition: color 0.25s ease, transform 0.25s ease;
+  font-size: 0.75rem;
+}
+
+.solution-item:hover .solution-arrow {
+  color: #c4a862;
+  transform: translateX(4px);
+}
+
+/* ============================================
+   HEADER NAV LINK
+   ============================================ */
+
+.nav-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7a7268;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #c4a862;
+}
+
+/* ============================================
+   AGENDA ITEM
+   ============================================ */
+
+.agenda-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid rgba(26, 52, 37, 0.6);
+}
+
+.agenda-item:last-child {
+  border-bottom: none;
+}
+
+.agenda-date {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c4a862;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 2.5rem;
+}
+
+.agenda-event {
+  font-size: 0.8rem;
+  color: #7a7268;
+  line-height: 1.4;
+}
