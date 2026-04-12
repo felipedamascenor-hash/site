@@ -9,8 +9,13 @@ lerna-debug.log*
 
 node_modules
 dist
+server/*.db
+.env
 dist-ssr
 *.local
+
+# Claude Code
+.claude/
 
 # Editor directories and files
 .vscode/*

@@ -11,8 +11,8 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: '#040a06',
-        borderTop: '1px solid #1a3425',
+        background: '#080604',
+        borderTop: '1px solid #2a2218',
       }}
     >
       {/* Upper footer */}
@@ -25,19 +25,6 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <Logo size={38} />
               <div className="flex flex-col leading-none">
-                <span
-                  style={{
-                    fontFamily: 'Inter, sans-serif',
-                    fontSize: '0.5rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.35em',
-                    textTransform: 'uppercase',
-                    color: '#c4a862',
-                    lineHeight: 1.2,
-                  }}
-                >
-                  MENTORIA
-                </span>
                 <span
                   style={{
                     fontFamily: '"Playfair Display", Georgia, serif',
@@ -80,8 +67,8 @@ export default function Footer() {
                   width: '36px',
                   height: '36px',
                   borderRadius: '0.5rem',
-                  border: '1px solid #1a3425',
-                  background: 'rgba(26,52,37,0.3)',
+                  border: '1px solid #2a2218',
+                  background: 'rgba(42,34,24,0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -92,8 +79,8 @@ export default function Footer() {
                   e.currentTarget.style.background = 'rgba(196,168,98,0.1)'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#1a3425'
-                  e.currentTarget.style.background = 'rgba(26,52,37,0.3)'
+                  e.currentTarget.style.borderColor = '#2a2218'
+                  e.currentTarget.style.background = 'rgba(42,34,24,0.3)'
                 }}
               >
                 {/* Instagram SVG inline */}
@@ -123,8 +110,8 @@ export default function Footer() {
                   width: '36px',
                   height: '36px',
                   borderRadius: '0.5rem',
-                  border: '1px solid #1a3425',
-                  background: 'rgba(26,52,37,0.3)',
+                  border: '1px solid #2a2218',
+                  background: 'rgba(42,34,24,0.3)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -135,8 +122,8 @@ export default function Footer() {
                   e.currentTarget.style.background = 'rgba(37,211,102,0.1)'
                 }}
                 onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#1a3425'
-                  e.currentTarget.style.background = 'rgba(26,52,37,0.3)'
+                  e.currentTarget.style.borderColor = '#2a2218'
+                  e.currentTarget.style.background = 'rgba(42,34,24,0.3)'
                 }}
               >
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="#25D366">
@@ -219,7 +206,7 @@ export default function Footer() {
             <div
               style={{
                 height: '1px',
-                background: '#1a3425',
+                background: '#2a2218',
                 width: '100%',
               }}
             />
@@ -254,7 +241,7 @@ export default function Footer() {
       <div
         style={{
           height: '1px',
-          background: 'linear-gradient(90deg, transparent 0%, #1a3425 20%, rgba(196,168,98,0.3) 50%, #1a3425 80%, transparent 100%)',
+          background: 'linear-gradient(90deg, transparent 0%, #2a2218 20%, rgba(196,168,98,0.3) 50%, #2a2218 80%, transparent 100%)',
         }}
       />
 

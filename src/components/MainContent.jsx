@@ -2,74 +2,17 @@
    MainContent.jsx
    3-column layout:
      LEFT  – MOVIMENTOS sidebar
-     CENTER – 3 stacked product cards
+     CENTER – stacked product cards (dynamic)
      RIGHT  – SOLUTIONS sidebar
    ============================================================ */
+import { useState, useEffect } from 'react'
 
-const MOVIMENTOS = [
-  {
-    id: 1,
-    label: 'Empreenda Jovem',
-    description: 'Programa para jovens empreendedores',
-    href: '#',
-  },
-  {
-    id: 2,
-    label: 'VND na Prática',
-    description: 'Você no Digital aplicado',
-    href: '#',
-  },
-  {
-    id: 3,
-    label: 'DNA do Reino',
-    description: 'Negócios com propósito',
-    href: '#',
-  },
-]
+/* Data fetched from API */
 
-const SOLUTIONS = [
-  { id: 1, label: 'Bora Oficial', href: '#' },
-  { id: 2, label: 'Motor Viral', href: '#' },
-  { id: 3, label: 'Zuke', href: '#' },
-  { id: 4, label: 'D360', href: '#' },
-]
-
-const PRODUCTS = [
-  {
-    id: 'potencia',
-    tag: 'Braço Educacional',
-    title: 'POTÊNCIA EMPRESARIAL',
-    description:
-      'Construa um braço educacional no seu negócio capaz de aumentar seu faturamento em 5M no primeiro ano.',
-    cta: null,
-    badge: '5M',
-    badgeLabel: 'faturamento',
-    highlight: false,
-  },
-  {
-    id: 'vnd',
-    tag: 'Digital',
-    title: 'VOCÊ NO DIGITAL',
-    description:
-      'Transforme seu conhecimento em sistemas e produtos que vendem no digital gerando recorrência e mais um braço de faturamento.',
-    cta: { label: 'Agende uma conversa', href: '#' },
-    badge: null,
-    highlight: true,
-  },
-  {
-    id: 'desafio',
-    tag: 'Desafio',
-    title: 'DESAFIO VND',
-    description:
-      'Descubra como construir autoridade e vendas no digital através do Mkt de Autenticidade, sem ter que ficar postando conteúdos toda hora e nem precisar investir muito com tráfego pago.',
-    cta: null,
-    badge: null,
-    highlight: false,
-  },
-]
+/* Products are now fetched from API */
 
 /* ─── Left Sidebar ─── */
-function MovimentosSidebar() {
+function MovimentosSidebar({ items: MOVIMENTOS }) {
   return (
     <aside className="flex flex-col gap-4">
       {/* Title */}
@@ -81,7 +24,7 @@ function MovimentosSidebar() {
       {/* Cards */}
       <div className="flex flex-col gap-3">
         {MOVIMENTOS.map((item) => (
-          <a key={item.id} href={item.href} className="movimento-card">
+          <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer" className="movimento-card">
             <span className="movimento-dot" />
             <div className="flex flex-col gap-0.5">
               <span
@@ -128,8 +71,8 @@ function MovimentosSidebar() {
       <div
         className="mt-4 p-4 rounded-lg"
         style={{
-          background: 'linear-gradient(135deg, rgba(196,168,98,0.05) 0%, rgba(26,52,37,0.3) 100%)',
-          border: '1px solid rgba(26,52,37,0.8)',
+          background: 'linear-gradient(135deg, rgba(196,168,98,0.05) 0%, rgba(42,34,24,0.3) 100%)',
+          border: '1px solid rgba(42,34,24,0.8)',
         }}
       >
         <p
@@ -166,14 +109,16 @@ function MovimentosSidebar() {
 
 /* ─── Product Card ─── */
 function ProductCard({ product }) {
-  const { tag, title, description, cta, badge, highlight } = product
+  const { tag, title, description, cta_label, cta_link, badge, badge_label, highlight, image } = product
 
   return (
     <article
       className="flex flex-col gap-4 p-6 rounded-xl transition-all duration-300"
       style={{
-        background: highlight ? 'linear-gradient(145deg, #0d1d14, #111f17)' : '#0d1d14',
-        border: highlight ? '1px solid rgba(196,168,98,0.35)' : '1px solid #1a3425',
+        background: image
+          ? `linear-gradient(to right, rgba(12,10,7,0.92), rgba(12,10,7,0.75)), url(${image}) center/cover no-repeat`
+          : highlight ? 'linear-gradient(145deg, #151210, #1a1715)' : '#151210',
+        border: highlight ? '1px solid rgba(196,168,98,0.35)' : '1px solid #2a2218',
         boxShadow: highlight ? '0 0 20px rgba(196,168,98,0.12)' : 'none',
       }}
       onMouseEnter={(e) => {
@@ -181,132 +126,132 @@ function ProductCard({ product }) {
         e.currentTarget.style.boxShadow = '0 0 24px rgba(196,168,98,0.2)'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = highlight ? 'rgba(196,168,98,0.35)' : '#1a3425'
+        e.currentTarget.style.borderColor = highlight ? 'rgba(196,168,98,0.35)' : '#2a2218'
         e.currentTarget.style.boxShadow = highlight ? '0 0 20px rgba(196,168,98,0.12)' : 'none'
       }}
     >
-      {/* Tag + Badge row */}
-      <div className="flex items-center justify-between">
-        <span
-          style={{
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '0.6rem',
-            fontWeight: 600,
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: highlight ? '#c4a862' : '#7a7268',
-            padding: '0.2rem 0.6rem',
-            border: `1px solid ${highlight ? 'rgba(196,168,98,0.4)' : '#1a3425'}`,
-            borderRadius: '2rem',
-          }}
-        >
-          {tag}
-        </span>
-        {badge && (
-          <div className="text-right">
-            <span
-              className="font-brand font-bold"
-              style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
-                fontSize: '1.4rem',
-                color: '#c4a862',
-                lineHeight: 1,
-              }}
-            >
-              {badge}
-            </span>
-            <span
-              style={{
-                display: 'block',
-                fontSize: '0.58rem',
-                color: '#7a7268',
-                textTransform: 'uppercase',
-                letterSpacing: '0.15em',
-              }}
-            >
-              {product.badgeLabel}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Title */}
-      <div>
-        <h3
-          className="font-brand font-bold"
-          style={{
-            fontFamily: '"Playfair Display", Georgia, serif',
-            fontSize: '1.1rem',
-            fontWeight: 700,
-            color: '#f0ede6',
-            letterSpacing: '0.03em',
-            lineHeight: 1.3,
-          }}
-        >
-          {title}
-        </h3>
-        <div
-          style={{
-            width: '2rem',
-            height: '2px',
-            background: highlight
-              ? 'linear-gradient(90deg, #c4a862, #d4bc80)'
-              : 'linear-gradient(90deg, #1a3425, #2a5040)',
-            marginTop: '0.5rem',
-          }}
-        />
-      </div>
-
-      {/* Description */}
-      <p
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '0.85rem',
-          color: '#7a7268',
-          lineHeight: 1.75,
-          flex: 1,
-        }}
-      >
-        {description}
-      </p>
-
-      {/* CTA */}
-      {cta && (
-        <div className="mt-2">
-          <a href={cta.href} className="btn-gold inline-block">
-            {cta.label}
-          </a>
-        </div>
-      )}
-
-      {/* Footer metrics for non-highlighted */}
-      {!highlight && !cta && (
-        <div
-          className="flex items-center gap-2 pt-3"
-          style={{ borderTop: '1px solid #1a3425' }}
-        >
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <circle cx="7" cy="7" r="6" stroke="#c4a862" strokeWidth="1" />
-            <path d="M7 4v3.5l2 1.5" stroke="#c4a862" strokeWidth="1" strokeLinecap="round" />
-          </svg>
+        {/* Tag + Badge row */}
+        <div className="flex items-center justify-between">
           <span
             style={{
               fontFamily: 'Inter, sans-serif',
-              fontSize: '0.68rem',
-              color: '#7a7268',
-              letterSpacing: '0.05em',
+              fontSize: '0.6rem',
+              fontWeight: 600,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: highlight ? '#c4a862' : '#7a7268',
+              padding: '0.2rem 0.6rem',
+              border: `1px solid ${highlight ? 'rgba(196,168,98,0.4)' : '#2a2218'}`,
+              borderRadius: '2rem',
             }}
           >
-            Acesso imediato após confirmação
+            {tag}
           </span>
+          {badge && (
+            <div className="text-right">
+              <span
+                className="font-brand font-bold"
+                style={{
+                  fontFamily: '"Playfair Display", Georgia, serif',
+                  fontSize: '1.4rem',
+                  color: '#c4a862',
+                  lineHeight: 1,
+                }}
+              >
+                {badge}
+              </span>
+              <span
+                style={{
+                  display: 'block',
+                  fontSize: '0.58rem',
+                  color: '#7a7268',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.15em',
+                }}
+              >
+                {badge_label}
+              </span>
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Title */}
+        <div>
+          <h3
+            className="font-brand font-bold"
+            style={{
+              fontFamily: '"Playfair Display", Georgia, serif',
+              fontSize: '1.1rem',
+              fontWeight: 700,
+              color: '#f0ede6',
+              letterSpacing: '0.03em',
+              lineHeight: 1.3,
+            }}
+          >
+            {title}
+          </h3>
+          <div
+            style={{
+              width: '2rem',
+              height: '2px',
+              background: highlight
+                ? 'linear-gradient(90deg, #c4a862, #d4bc80)'
+                : 'linear-gradient(90deg, #2a2218, #3a3028)',
+              marginTop: '0.5rem',
+            }}
+          />
+        </div>
+
+        {/* Description */}
+        <p
+          style={{
+            fontFamily: 'Inter, sans-serif',
+            fontSize: '0.85rem',
+            color: '#7a7268',
+            lineHeight: 1.75,
+            flex: 1,
+          }}
+        >
+          {description}
+        </p>
+
+        {/* CTA */}
+        {cta_label && cta_link && (
+          <div className="mt-2">
+            <a href={cta_link} className="btn-gold inline-block">
+              {cta_label}
+            </a>
+          </div>
+        )}
+
+        {/* Footer metrics for non-highlighted */}
+        {!highlight && !cta_label && (
+          <div
+            className="flex items-center gap-2 pt-3"
+            style={{ borderTop: '1px solid #2a2218' }}
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <circle cx="7" cy="7" r="6" stroke="#c4a862" strokeWidth="1" />
+              <path d="M7 4v3.5l2 1.5" stroke="#c4a862" strokeWidth="1" strokeLinecap="round" />
+            </svg>
+            <span
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '0.68rem',
+                color: '#7a7268',
+                letterSpacing: '0.05em',
+              }}
+            >
+              Acesso imediato após confirmação
+            </span>
+          </div>
+        )}
     </article>
   )
 }
 
 /* ─── Right Sidebar ─── */
-function SolutionsSidebar() {
+function SolutionsSidebar({ items: SOLUTIONS }) {
   return (
     <aside className="flex flex-col gap-4">
       {/* Title */}
@@ -318,12 +263,14 @@ function SolutionsSidebar() {
       {/* Solutions list */}
       <div
         className="rounded-xl overflow-hidden"
-        style={{ border: '1px solid #1a3425', background: '#0d1d14' }}
+        style={{ border: '1px solid #2a2218', background: '#151210' }}
       >
         {SOLUTIONS.map((item, idx) => (
           <a
             key={item.id}
             href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
             className="solution-item"
             style={{
               textDecoration: 'none',
@@ -331,7 +278,7 @@ function SolutionsSidebar() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '0.85rem',
               fontWeight: 500,
-              borderBottom: idx < SOLUTIONS.length - 1 ? '1px solid #1a3425' : 'none',
+              borderBottom: idx < SOLUTIONS.length - 1 ? '1px solid #2a2218' : 'none',
             }}
           >
             {/* Number */}
@@ -369,7 +316,7 @@ function SolutionsSidebar() {
       {/* Quick contact block */}
       <div
         className="p-4 rounded-xl mt-2"
-        style={{ background: '#080f0b', border: '1px solid #1a3425' }}
+        style={{ background: '#0f0d0a', border: '1px solid #2a2218' }}
       >
         <p className="section-label mb-2" style={{ fontSize: '0.6rem' }}>
           CONTATO RÁPIDO
@@ -400,7 +347,7 @@ function SolutionsSidebar() {
       {/* Social proof */}
       <div
         className="p-4 rounded-xl"
-        style={{ background: '#080f0b', border: '1px solid #1a3425' }}
+        style={{ background: '#0f0d0a', border: '1px solid #2a2218' }}
       >
         <div className="flex items-center gap-2 mb-2">
           {[...Array(5)].map((_, i) => (
@@ -439,11 +386,21 @@ function SolutionsSidebar() {
 
 /* ─── MAIN CONTENT SECTION ─── */
 export default function MainContent() {
+  const [products, setProducts] = useState([])
+  const [movimentos, setMovimentos] = useState([])
+  const [solutions, setSolutions] = useState([])
+
+  useEffect(() => {
+    fetch('/api/products').then(r => r.json()).then(setProducts).catch(() => setProducts([]))
+    fetch('/api/movimentos').then(r => r.json()).then(setMovimentos).catch(() => setMovimentos([]))
+    fetch('/api/solutions').then(r => r.json()).then(setSolutions).catch(() => setSolutions([]))
+  }, [])
+
   return (
     <section
       id="main-content"
       className="py-16 px-4 sm:px-6 lg:px-8"
-      style={{ background: '#070e0a' }}
+      style={{ background: '#0c0a07' }}
     >
       <div className="max-w-7xl mx-auto">
         {/* Section header */}
@@ -491,19 +448,19 @@ export default function MainContent() {
         <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr_220px] xl:grid-cols-[240px_1fr_240px] gap-6 items-start">
           {/* Left sidebar */}
           <div className="order-2 lg:order-1">
-            <MovimentosSidebar />
+            <MovimentosSidebar items={movimentos} />
           </div>
 
           {/* Center – product cards */}
           <div className="order-1 lg:order-2 flex flex-col gap-5">
-            {PRODUCTS.map((product) => (
+            {products.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
           {/* Right sidebar */}
           <div className="order-3">
-            <SolutionsSidebar />
+            <SolutionsSidebar items={solutions} />
           </div>
         </div>
       </div>

@@ -8,7 +8,7 @@ export default function EncontroOnline() {
     <section
       id="encontro"
       className="py-16 px-4 sm:px-6 lg:px-8"
-      style={{ background: '#0a1710' }}
+      style={{ background: '#0f0d0a' }}
     >
       <div className="max-w-6xl mx-auto">
         {/* Main card */}
@@ -17,7 +17,7 @@ export default function EncontroOnline() {
           style={{
             background: 'linear-gradient(145deg, #0d2219 0%, #0a1a10 50%, #0d2219 100%)',
             border: '1px solid rgba(196, 168, 98, 0.25)',
-            boxShadow: '0 0 60px rgba(0,0,0,0.5), inset 0 0 60px rgba(26,52,37,0.15)',
+            boxShadow: '0 0 60px rgba(0,0,0,0.5), inset 0 0 60px rgba(42,34,24,0.15)',
           }}
         >
           {/* Background decorative elements */}
@@ -43,7 +43,7 @@ export default function EncontroOnline() {
               width: '200px',
               height: '200px',
               borderRadius: '50%',
-              background: 'radial-gradient(circle, rgba(26,52,37,0.4) 0%, transparent 70%)',
+              background: 'radial-gradient(circle, rgba(42,34,24,0.4) 0%, transparent 70%)',
               pointerEvents: 'none',
             }}
           />
@@ -149,8 +149,8 @@ export default function EncontroOnline() {
                     key={feat}
                     style={{
                       padding: '0.3rem 0.8rem',
-                      background: 'rgba(26,52,37,0.6)',
-                      border: '1px solid #1a3425',
+                      background: 'rgba(42,34,24,0.6)',
+                      border: '1px solid #2a2218',
                       borderRadius: '0.375rem',
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '0.68rem',
@@ -206,8 +206,8 @@ export default function EncontroOnline() {
                 <div
                   style={{
                     padding: '1rem 1.5rem',
-                    borderBottom: '1px solid rgba(26,52,37,0.8)',
-                    background: 'rgba(26,52,37,0.2)',
+                    borderBottom: '1px solid rgba(42,34,24,0.8)',
+                    background: 'rgba(42,34,24,0.2)',
                   }}
                 >
                   <p
@@ -393,7 +393,7 @@ export default function EncontroOnline() {
                     <div
                       style={{
                         height: '3px',
-                        background: '#1a3425',
+                        background: '#2a2218',
                         borderRadius: '2px',
                         overflow: 'hidden',
                       }}

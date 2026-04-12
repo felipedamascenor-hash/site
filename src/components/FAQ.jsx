@@ -78,8 +78,8 @@ function WhatsAppCard() {
     <div
       className="sticky top-24 rounded-xl overflow-hidden"
       style={{
-        background: '#0d1d14',
-        border: '1px solid #1a3425',
+        background: '#151210',
+        border: '1px solid #2a2218',
       }}
     >
       {/* Top accent bar */}
@@ -173,7 +173,7 @@ function WhatsAppCard() {
         </div>
 
         {/* Divider */}
-        <div style={{ height: '1px', background: '#1a3425' }} />
+        <div style={{ height: '1px', background: '#2a2218' }} />
 
         {/* Alternative contact */}
         <div>
@@ -214,7 +214,7 @@ export default function FAQ() {
     <section
       id="faq"
       className="py-16 px-4 sm:px-6 lg:px-8"
-      style={{ background: '#070e0a' }}
+      style={{ background: '#0c0a07' }}
     >
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
@@ -272,11 +272,11 @@ export default function FAQ() {
             <div
               className="rounded-xl overflow-hidden"
               style={{
-                background: '#0d1d14',
-                border: '1px solid #1a3425',
+                background: '#151210',
+                border: '1px solid #2a2218',
               }}
             >
-              <div className="px-6 py-4" style={{ borderBottom: '1px solid #1a3425' }}>
+              <div className="px-6 py-4" style={{ borderBottom: '1px solid #2a2218' }}>
                 <p
                   style={{
                     fontFamily: 'Inter, sans-serif',
@@ -305,7 +305,7 @@ export default function FAQ() {
               {/* Footer note */}
               <div
                 className="px-6 py-4 flex items-center gap-3"
-                style={{ borderTop: '1px solid #1a3425', background: 'rgba(26,52,37,0.15)' }}
+                style={{ borderTop: '1px solid #2a2218', background: 'rgba(42,34,24,0.15)' }}
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c4a862" strokeWidth="1.5">
                   <circle cx="12" cy="12" r="9" />
@@ -327,8 +327,8 @@ export default function FAQ() {
             <div
               className="mt-5 p-5 rounded-xl grid grid-cols-1 sm:grid-cols-3 gap-4"
               style={{
-                background: '#0d1d14',
-                border: '1px solid #1a3425',
+                background: '#151210',
+                border: '1px solid #2a2218',
               }}
             >
               {[

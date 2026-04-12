@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react'
 import Logo from './Logo'
 
 const NAV_LINKS = [
-  { label: 'Mentoria', href: '#hero' },
+  { label: 'Início', href: '#hero' },
   { label: 'Programas', href: '#main-content' },
   { label: 'Encontro', href: '#encontro' },
   { label: 'FAQ', href: '#faq' },
-  { label: 'Contato', href: 'https://wa.me/5500000000000' },
+  { label: 'Contato', href: 'https://metodo.devendermuito.com/agendar/091a76c8f8f5fa0e' },
 ]
 
 export default function Header() {
@@ -26,11 +26,11 @@ export default function Header() {
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
         backgroundColor: scrolled
-          ? 'rgba(7, 14, 10, 0.95)'
-          : 'rgba(7, 14, 10, 0.7)',
+          ? 'rgba(12, 10, 7, 0.95)'
+          : 'rgba(12, 10, 7, 0.7)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: scrolled ? '1px solid #1a3425' : '1px solid transparent',
+        borderBottom: scrolled ? '1px solid #2a2218' : '1px solid transparent',
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,12 +40,6 @@ export default function Header() {
           <a href="#" className="flex items-center gap-3 group" aria-label="Felipe Damasceno - Home">
             <Logo size={36} />
             <div className="flex flex-col leading-none">
-              <span
-                className="section-label"
-                style={{ fontSize: '0.55rem', letterSpacing: '0.3em', color: '#c4a862', lineHeight: 1.2 }}
-              >
-                MENTORIA
-              </span>
               <span
                 className="font-brand font-bold text-gold-gradient"
                 style={{
@@ -76,7 +70,7 @@ export default function Header() {
               </a>
             ))}
             <a
-              href="https://wa.me/5500000000000"
+              href="https://metodo.devendermuito.com/agendar/091a76c8f8f5fa0e"
               className="btn-gold"
               style={{ fontSize: '0.65rem', padding: '0.5rem 1.25rem' }}
             >
@@ -122,8 +116,8 @@ export default function Header() {
         style={{
           maxHeight: menuOpen ? '320px' : '0',
           opacity: menuOpen ? 1 : 0,
-          backgroundColor: 'rgba(7, 14, 10, 0.98)',
-          borderTop: menuOpen ? '1px solid #1a3425' : 'none',
+          backgroundColor: 'rgba(12, 10, 7, 0.98)',
+          borderTop: menuOpen ? '1px solid #2a2218' : 'none',
         }}
       >
         <nav className="flex flex-col px-6 py-4 gap-1">
@@ -132,7 +126,7 @@ export default function Header() {
               key={link.label}
               href={link.href}
               className="nav-link py-3 border-b"
-              style={{ borderColor: '#1a3425' }}
+              style={{ borderColor: '#2a2218' }}
               onClick={() => setMenuOpen(false)}
             >
               {link.label}
@@ -140,7 +134,7 @@ export default function Header() {
           ))}
           <div className="pt-4">
             <a
-              href="https://wa.me/5500000000000"
+              href="https://metodo.devendermuito.com/agendar/091a76c8f8f5fa0e"
               className="btn-gold block text-center"
               onClick={() => setMenuOpen(false)}
             >

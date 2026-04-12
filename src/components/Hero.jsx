@@ -1,427 +1,433 @@
-import { useState } from 'react'
-import Logo from './Logo'
+import { useState, useEffect, useCallback } from 'react'
+import EventModal from './EventModal'
 
-const AGENDA_EVENTS = [
-  { date: '12/04', event: 'Aula Zoom' },
-  { date: '15/04', event: 'Imersão VND' },
-  { date: '23/04', event: 'Mentoria Israel' },
+const STATS = [
+  { v: '500+', l: 'Empresários' },
+  { v: '5',    l: 'Empresas'    },
+  { v: '10+',  l: 'Anos'        },
 ]
 
-/* ─── Profile Image with fallback ─── */
-function ProfileImage() {
-  const [imgError, setImgError] = useState(false)
 
-  return (
-    <div className="profile-img-wrapper animate-pulse-gold">
-      {!imgError ? (
-        <img
-          src="/profile.jpg"
-          alt="Felipe Damasceno"
-          onError={() => setImgError(true)}
-        />
-      ) : (
-        <div className="profile-fallback">FD</div>
-      )}
-    </div>
-  )
-}
+/* ── helpers ── */
+const Gold = ({ children }) => (
+  <span style={{
+    background: 'linear-gradient(135deg, #c9a84e, #e0c875)',
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  }}>
+    {children}
+  </span>
+)
 
-/* ─── Phone Mockup (CSS only) ─── */
-function PhoneMockup() {
-  return (
-    <div className="flex justify-center items-center py-4">
-      <div className="phone-frame">
-        <div className="phone-screen">
-          <Logo size={32} />
-          <div
-            style={{
-              fontFamily: '"Playfair Display", Georgia, serif',
-              fontSize: '0.7rem',
-              fontWeight: 700,
-              color: '#c4a862',
-              textAlign: 'center',
-              letterSpacing: '0.05em',
-              lineHeight: 1.4,
-              padding: '0 8px',
-            }}
-          >
-            Sistema
-            <br />
-            Milionário
-          </div>
-          <div
-            style={{
-              width: '40px',
-              height: '1px',
-              background: 'linear-gradient(90deg, transparent, #c4a862, transparent)',
-            }}
-          />
-          <div
-            style={{
-              fontSize: '0.55rem',
-              color: '#7a7268',
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              fontFamily: 'Inter, sans-serif',
-            }}
-          >
-            XGrow • D360
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+const GoldBold = ({ children }) => (
+  <span style={{ color: '#c9a84e', fontWeight: 700 }}>{children}</span>
+)
 
-/* ─── Left Column: Bio Card ─── */
-function BioCard() {
-  return (
-    <div className="card-dark p-6 flex flex-col gap-5 h-full">
-      {/* Header */}
-      <div>
-        <p className="section-label mb-2">Sobre o Mentor</p>
-        <h2
-          className="font-brand font-bold text-cream leading-tight"
-          style={{
-            fontFamily: '"Playfair Display", Georgia, serif',
-            fontSize: '1.1rem',
-            color: '#f0ede6',
-          }}
-        >
-          QUEM É<br />
-          <span
-            style={{
-              background: 'linear-gradient(135deg, #c4a862, #d4bc80)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-          >
-            FELIPE DAMASCENO
-          </span>
-        </h2>
-        <div className="gold-divider mt-3" />
-      </div>
+const Label = ({ children }) => (
+  <p style={{
+    fontFamily: 'Inter, sans-serif',
+    fontSize: '0.55rem',
+    letterSpacing: '0.35em',
+    textTransform: 'uppercase',
+    color: '#f0ede6',
+    marginBottom: '0.7rem',
+  }}>
+    {children}
+  </p>
+)
 
-      {/* Bio Text */}
-      <p
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '0.83rem',
-          color: '#7a7268',
-          lineHeight: 1.75,
-        }}
-      >
-        Mentor de empresários e estrategista de negócios que transformou sua
-        própria jornada de crise em um legado de liberdade e impacto. Criador
-        da{' '}
-        <span style={{ color: '#c4a862', fontWeight: 600 }}>XGrow</span>,{' '}
-        <span style={{ color: '#c4a862', fontWeight: 600 }}>EventX</span>,{' '}
-        <span style={{ color: '#c4a862', fontWeight: 600 }}>E3T</span>,{' '}
-        <span style={{ color: '#c4a862', fontWeight: 600 }}>D360</span> e{' '}
-        <span style={{ color: '#c4a862', fontWeight: 600 }}>Neuroverse</span>.
-      </p>
-
-      {/* Divider */}
-      <div style={{ height: '1px', background: '#1a3425' }} />
-
-      {/* Agenda */}
-      <div className="flex-1">
-        <p className="section-label mb-3">AGENDA OFICIAL</p>
-        <div>
-          {AGENDA_EVENTS.map(({ date, event }) => (
-            <div key={date} className="agenda-item">
-              <span className="agenda-date">{date}</span>
-              <span className="agenda-event">— {event}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats row */}
-      <div
-        className="grid grid-cols-3 gap-2 pt-2"
-        style={{ borderTop: '1px solid #1a3425' }}
-      >
-        {[
-          { value: '500+', label: 'Empresários' },
-          { value: '5', label: 'Empresas' },
-          { value: '10+', label: 'Anos' },
-        ].map(({ value, label }) => (
-          <div key={label} className="text-center">
-            <div
-              className="font-brand font-bold"
-              style={{
-                fontFamily: '"Playfair Display", Georgia, serif',
-                fontSize: '1.2rem',
-                color: '#c4a862',
-              }}
-            >
-              {value}
-            </div>
-            <div style={{ fontSize: '0.6rem', color: '#7a7268', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
-              {label}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ─── Center Column: Profile ─── */
-function ProfileColumn() {
-  return (
-    <div className="flex flex-col items-center gap-6">
-      {/* Decorative top line */}
-      <div
-        style={{
-          width: '1px',
-          height: '40px',
-          background: 'linear-gradient(180deg, transparent, #c4a862)',
-          marginBottom: '-20px',
-        }}
-      />
-
-      <ProfileImage />
-
-      {/* Name block */}
-      <div className="text-center mt-2">
-        <p
-          style={{
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '0.6rem',
-            fontWeight: 600,
-            letterSpacing: '0.4em',
-            textTransform: 'uppercase',
-            color: '#c4a862',
-            marginBottom: '0.35rem',
-          }}
-        >
-          MENTORIA
-        </p>
-        <h1
-          className="font-brand font-bold"
-          style={{
-            fontFamily: '"Playfair Display", Georgia, serif',
-            fontSize: 'clamp(1.4rem, 3vw, 2rem)',
-            fontWeight: 800,
-            letterSpacing: '0.04em',
-            textTransform: 'uppercase',
-            background: 'linear-gradient(135deg, #c4a862 0%, #d4bc80 50%, #c4a862 100%)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text',
-            lineHeight: 1.2,
-          }}
-        >
-          FELIPE DAMASCENO
-        </h1>
-        <div className="gold-divider-center mt-3" />
-        <p
-          style={{
-            fontFamily: 'Inter, sans-serif',
-            fontSize: '0.78rem',
-            color: '#7a7268',
-            letterSpacing: '0.06em',
-            textTransform: 'uppercase',
-            marginTop: '0.5rem',
-          }}
-        >
-          Libertar empresários da operação exaustiva
-        </p>
-      </div>
-
-      {/* Decorative badges */}
-      <div className="flex flex-wrap justify-center gap-2 mt-1">
-        {['XGrow', 'D360', 'EventX', 'E3T', 'Neuroverse'].map((brand) => (
-          <span
-            key={brand}
-            style={{
-              fontSize: '0.6rem',
-              fontFamily: 'Inter, sans-serif',
-              letterSpacing: '0.15em',
-              color: '#7a7268',
-              border: '1px solid #1a3425',
-              borderRadius: '2rem',
-              padding: '0.25rem 0.75rem',
-              textTransform: 'uppercase',
-            }}
-          >
-            {brand}
-          </span>
-        ))}
-      </div>
-
-      {/* Decorative bottom line */}
-      <div
-        style={{
-          width: '1px',
-          height: '40px',
-          background: 'linear-gradient(180deg, #c4a862, transparent)',
-          marginTop: '-10px',
-        }}
-      />
-    </div>
-  )
-}
-
-/* ─── Right Column: Phone + CTA ─── */
-function SystemCard() {
-  return (
-    <div className="card-dark p-6 flex flex-col gap-6 h-full">
-      {/* Header */}
-      <div>
-        <p className="section-label mb-2">Metodologia Exclusiva</p>
-        <h3
-          className="font-brand font-bold"
-          style={{
-            fontFamily: '"Playfair Display", Georgia, serif',
-            fontSize: '1.15rem',
-            color: '#f0ede6',
-            lineHeight: 1.3,
-          }}
-        >
-          SISTEMA{' '}
-          <span
-            style={{
-              background: 'linear-gradient(135deg, #c4a862, #d4bc80)',
-              WebkitBackgroundClip: 'text',
-              WebkitTextFillColor: 'transparent',
-              backgroundClip: 'text',
-            }}
-          >
-            MILIONÁRIO
-          </span>
-        </h3>
-        <div className="gold-divider mt-3" />
-      </div>
-
-      {/* Phone mockup */}
-      <PhoneMockup />
-
-      {/* Description */}
-      <p
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '0.82rem',
-          color: '#7a7268',
-          lineHeight: 1.7,
-          textAlign: 'center',
-        }}
-      >
-        Um sistema completo para escalar seu negócio sem depender da sua
-        presença diária. Da estratégia à execução.
-      </p>
-
-      {/* Feature list */}
-      <ul className="flex flex-col gap-2 flex-1">
-        {[
-          'Estratégia de posicionamento',
-          'Braço digital de faturamento',
-          'Automação de processos',
-          'Mentoria próxima e direta',
-        ].map((item) => (
-          <li
-            key={item}
-            className="flex items-center gap-2"
-            style={{ fontSize: '0.78rem', color: '#7a7268', fontFamily: 'Inter, sans-serif' }}
-          >
-            <span
-              style={{
-                width: '4px',
-                height: '4px',
-                borderRadius: '50%',
-                background: '#c4a862',
-                flexShrink: 0,
-              }}
-            />
-            {item}
-          </li>
-        ))}
-      </ul>
-
-      {/* CTA */}
-      <a href="#main-content" className="btn-gold text-center block">
-        Conhecer o Sistema
-      </a>
-    </div>
-  )
-}
-
-/* ─── HERO SECTION ─── */
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
 export default function Hero() {
+  const [imgError, setImgError] = useState(false)
+  const [modalSlug, setModalSlug] = useState(null)
+  const [showQuiz, setShowQuiz] = useState(false)
+
+  const openModal = useCallback((slug) => setModalSlug(slug), [])
+  const closeModal = useCallback(() => setModalSlug(null), [])
+
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8"
-      style={{
-        background: 'linear-gradient(180deg, #070e0a 0%, #0a1710 60%, #070e0a 100%)',
-      }}
-    >
-      {/* Background texture overlay */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage:
-            'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(26, 52, 37, 0.25) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}
-      />
+    <section id="hero" className="hero-section">
+      {modalSlug && <EventModal slug={modalSlug} onClose={closeModal} />}
+      {showQuiz && <QuizModal onClose={() => setShowQuiz(false)} />}
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section label */}
-        <div className="text-center mb-10">
-          <p className="section-label">Bem-vindo ao Ecossistema</p>
+      {/* grain texture overlay */}
+      <div className="hero-grain" aria-hidden />
+      {/* warm vignette */}
+      <div className="hero-vignette" aria-hidden />
+      {/* top warm glow */}
+      <div className="hero-glow" aria-hidden />
+
+      {/* ══ DESKTOP: 3-col grid ══ */}
+      <div className="hero-desktop">
+        <div className="hero-col hero-col-left">
+          <LeftContent onOpenEvent={openModal} />
         </div>
-
-        {/* 3-column grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          {/* Left */}
-          <div className="order-2 lg:order-1">
-            <BioCard />
-          </div>
-
-          {/* Center */}
-          <div className="order-1 lg:order-2">
-            <ProfileColumn />
-          </div>
-
-          {/* Right */}
-          <div className="order-3">
-            <SystemCard />
-          </div>
+        <div className="hero-photo-col">
+          <PhotoBlock imgError={imgError} setImgError={setImgError} />
         </div>
-
-        {/* Bottom scroll indicator */}
-        <div className="flex justify-center mt-12">
-          <a href="#main-content" aria-label="Rolar para conteúdo">
-            <div
-              style={{
-                width: '28px',
-                height: '44px',
-                border: '1px solid #1a3425',
-                borderRadius: '14px',
-                display: 'flex',
-                justifyContent: 'center',
-                paddingTop: '8px',
-              }}
-            >
-              <div
-                style={{
-                  width: '4px',
-                  height: '8px',
-                  background: '#c4a862',
-                  borderRadius: '2px',
-                  animation: 'fadeInUp 1.5s ease-in-out infinite alternate',
-                }}
-              />
-            </div>
-          </a>
+        <div className="hero-col hero-col-right">
+          <RightContent onOpenQuiz={() => setShowQuiz(true)} />
         </div>
+      </div>
+
+      {/* ══ MOBILE ══ */}
+      <div className="hero-mobile">
+        <div className="hero-mobile-photo">
+          <PhotoBlock imgError={imgError} setImgError={setImgError} mobile />
+        </div>
+        <div className="hero-mobile-content">
+          <LeftContent onOpenEvent={openModal} />
+          <div style={{ height: '1px', background: '#2a2218', margin: '2rem 0' }} />
+          <RightContent onOpenQuiz={() => setShowQuiz(true)} />
+        </div>
+      </div>
+
+      {/* scroll cue */}
+      <div className="hero-scroll-cue">
+        <a href="#main-content" aria-label="Rolar para baixo">
+          <div className="scroll-mouse">
+            <div className="scroll-dot" />
+          </div>
+        </a>
       </div>
     </section>
   )
+}
+
+/* ── Photo block ── */
+function PhotoBlock({ imgError, setImgError, mobile = false }) {
+  return (
+    <>
+      {!imgError ? (
+        <img
+          src="/01%20felipe.jpg"
+          alt="Felipe Damasceno"
+          onError={() => setImgError(true)}
+          className={mobile ? 'hero-img-mobile' : 'hero-img-desktop'}
+        />
+      ) : (
+        <div className="hero-img-fallback">
+          <span style={{
+            fontFamily: '"Playfair Display", serif',
+            fontSize: mobile ? '5rem' : '7rem',
+            fontWeight: 700,
+            background: 'linear-gradient(135deg,#c9a84e,#e0c875)',
+            WebkitBackgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+            backgroundClip: 'text',
+            opacity: 0.25,
+          }}>FD</span>
+        </div>
+      )}
+
+      {!mobile && <div className="hero-grad-left"  aria-hidden />}
+      {!mobile && <div className="hero-grad-right" aria-hidden />}
+      <div className="hero-grad-bottom" aria-hidden />
+
+      {/* name overlay */}
+      <div className={mobile ? 'hero-name-overlay hero-name-mobile' : 'hero-name-overlay'}>
+        <p className="hero-name-label">MENTOR DE EMPRESÁRIOS</p>
+        <h1 className="hero-name-title"><Gold>FELIPE DAMASCENO</Gold></h1>
+        <div style={{
+          width: '2.5rem', height: '1px',
+          background: 'linear-gradient(90deg,transparent,#c9a84e,transparent)',
+          margin: '0.5rem auto',
+        }} />
+        <p className="hero-name-tagline">
+          Libertar empresários da operação exaustiva
+        </p>
+      </div>
+    </>
+  )
+}
+
+/* ── Left column ── */
+function LeftContent({ onOpenEvent }) {
+  const [agenda, setAgenda] = useState([])
+
+  useEffect(() => {
+    fetch('/api/agenda')
+      .then(r => r.json())
+      .then(setAgenda)
+      .catch(() => setAgenda([]))
+  }, [])
+
+  return (
+    <div className="hero-left-inner">
+      {/* Bio */}
+      <div>
+        <Label>Quem é</Label>
+        <h2 style={{
+          fontFamily: '"Playfair Display", Georgia, serif',
+          fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
+          fontWeight: 700,
+          lineHeight: 1.25,
+          marginBottom: '0.8rem',
+        }}>
+          <span style={{ color: '#f0ede6' }}>FELIPE</span>{' '}
+          <Gold>DAMASCENO</Gold>
+        </h2>
+        <div style={{ width: '2rem', height: '1px', background: '#c9a84e', marginBottom: '1rem' }} />
+        <p style={{
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '0.83rem',
+          color: '#b0a090',
+          lineHeight: 1.85,
+        }}>
+          Mentor de <GoldBold>empresários</GoldBold> e estrategista de negócios
+          que transformou sua própria jornada de crise em um legado de
+          liberdade e impacto. Criador e sócio de um ecossistema de soluções como a{' '}
+          <GoldBold>XGrow</GoldBold>, <GoldBold>EventX</GoldBold>,{' '}
+          <GoldBold>E3T</GoldBold>, <GoldBold>D360</GoldBold>,{' '}
+          <GoldBold>Cácia</GoldBold>, <GoldBold>Zuke</GoldBold>,{' '}
+          <GoldBold>Bora</GoldBold>, <GoldBold>Motor Viral</GoldBold>{' '}
+          entre outras soluções para o mercado.
+        </p>
+      </div>
+
+      {/* Agenda */}
+      <div>
+        <Label>Agenda Oficial</Label>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+          {agenda.map(({ id, date, label, slug, external_url }) =>
+            external_url ? (
+              <a
+                key={id}
+                href={external_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={agendaItemStyle}
+                onMouseEnter={e => e.currentTarget.style.opacity = '0.75'}
+                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+              >
+                <span style={agendaDateStyle}>{date}</span>
+                <span style={agendaDivider} />
+                <span style={agendaLabelStyle}>{label}</span>
+              </a>
+            ) : (
+              <button
+                key={id}
+                onClick={() => onOpenEvent(slug)}
+                style={{ ...agendaItemStyle, background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
+                onMouseEnter={e => e.currentTarget.style.opacity = '0.75'}
+                onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+              >
+                <span style={agendaDateStyle}>{date}</span>
+                <span style={agendaDivider} />
+                <span style={agendaLabelStyle}>{label}</span>
+              </button>
+            )
+          )}
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="hero-stats">
+        {STATS.map(({ v, l }) => (
+          <div key={l}>
+            <div style={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: '1.3rem',
+              fontWeight: 700,
+              color: '#c9a84e',
+              lineHeight: 1,
+            }}>{v}</div>
+            <div style={{
+              fontFamily: 'Inter, sans-serif',
+              fontSize: '0.58rem',
+              letterSpacing: '0.1em',
+              color: '#6a5a48',
+              textTransform: 'uppercase',
+              marginTop: '0.3rem',
+            }}>{l}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ── Right column ── */
+function RightContent({ onOpenQuiz }) {
+  return (
+    <div className="hero-right-inner">
+      {/* Header */}
+      <div>
+        <Label>Metodologia Exclusiva</Label>
+        <h2 style={{
+          fontFamily: '"Playfair Display", Georgia, serif',
+          fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
+          fontWeight: 700,
+          lineHeight: 1.25,
+          color: '#f0ede6',
+          marginBottom: '0.8rem',
+        }}>
+          SISTEMA <Gold>MILIONÁRIO</Gold>
+        </h2>
+        <div style={{ width: '2rem', height: '1px', background: '#c9a84e', marginBottom: '1rem' }} />
+        <p style={{
+          fontFamily: 'Inter, sans-serif',
+          fontSize: '0.83rem',
+          color: '#b0a090',
+          lineHeight: 1.85,
+        }}>
+          Um sistema completo para escalar seu negócio sem depender da sua
+          presença diária. Da estratégia à execução com resultados mensuráveis.
+        </p>
+      </div>
+
+      {/* Imagem dos sistemas */}
+      <div className="systems-image-wrapper">
+        <img
+          src="/sistemas.png"
+          alt="Ecossistema de sistemas — XGrow, EventX, Cácia, Motor Viral, Bora, D360"
+          className="systems-image"
+        />
+      </div>
+
+      {/* Frase + CTA */}
+      <p style={{
+        fontFamily: 'Inter, sans-serif',
+        fontSize: '0.82rem',
+        color: '#b0a090',
+        lineHeight: 1.6,
+        textAlign: 'center',
+        marginBottom: '1.2rem',
+      }}>
+        Descubra se o seu negócio tem um sistema milionário
+      </p>
+      <button
+        onClick={onOpenQuiz}
+        className="hero-cta"
+        style={{ width: '100%' }}
+      >
+        Descobrir meu potencial milionário
+      </button>
+    </div>
+  )
+}
+
+/* ── Quiz Modal ── */
+function QuizModal({ onClose }) {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = '' }
+  }, [])
+
+  useEffect(() => {
+    function onKey(e) { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 9999,
+        backgroundColor: 'rgba(0, 0, 0, 0.75)',
+        backdropFilter: 'blur(6px)',
+        display: 'flex',
+        alignItems: 'flex-end',
+        justifyContent: 'center',
+        padding: '2rem 1rem',
+        animation: 'quizIn 0.3s ease',
+      }}
+    >
+      <div
+        onClick={e => e.stopPropagation()}
+        style={{
+          width: '100%',
+          maxWidth: '520px',
+          maxHeight: '90vh',
+          background: '#151210',
+          border: '1px solid #2a2218',
+          borderRadius: '1rem 1rem 0.5rem 0.5rem',
+          overflow: 'auto',
+          display: 'flex',
+          flexDirection: 'column',
+          boxShadow: '0 -4px 40px rgba(0,0,0,0.5)',
+          animation: 'quizSlideUp 0.35s ease',
+        }}
+      >
+        {/* Header */}
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '0.75rem 1.25rem',
+          borderBottom: '1px solid #2a2218',
+          flexShrink: 0,
+        }}>
+          <span style={{
+            fontFamily: '"Playfair Display", serif',
+            fontSize: '0.85rem',
+            fontWeight: 700,
+            color: '#c9a84e',
+          }}>
+            Potencial Milionário
+          </span>
+          <button
+            onClick={onClose}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              color: '#6a5a48',
+              fontSize: '1.2rem',
+              cursor: 'pointer',
+              padding: '0.25rem 0.5rem',
+            }}
+          >
+            &#10005;
+          </button>
+        </div>
+        {/* Iframe */}
+        <iframe
+          src="https://metodo.devendermuito.com/f/ed65f187-0106-4fd5-a043-0cfb1849a3d2/f307d5c7-07c7-4e08-abfb-0814caf00207"
+          style={{
+            width: '100%',
+            flex: 1,
+            border: 'none',
+            minHeight: '640px',
+          }}
+          title="Descubra seu potencial milionário"
+        />
+      </div>
+    </div>
+  )
+}
+
+const agendaItemStyle = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: '0.75rem',
+  textDecoration: 'none',
+  transition: 'opacity 0.2s',
+}
+
+const agendaDateStyle = {
+  fontFamily: '"Playfair Display", serif',
+  fontSize: '0.78rem',
+  fontWeight: 700,
+  color: '#c9a84e',
+  minWidth: '2.8rem',
+}
+
+const agendaDivider = {
+  width: '1.5rem',
+  height: '1px',
+  background: '#3a3028',
+  flexShrink: 0,
+}
+
+const agendaLabelStyle = {
+  fontFamily: 'Inter, sans-serif',
+  fontSize: '0.82rem',
+  color: '#b0a090',
+  textAlign: 'left',
 }
